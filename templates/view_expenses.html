@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Expenses</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Category</th>
+      <th>Amount</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in expenses %}
+    <tr>
+      <td>{{ e.date.strftime('%Y-%m-%d') }}</td>
+      <td>{{ e.category }}</td>
+      <td style="text-align:right;">{{ '%.2f'|format(e.amount) }}</td>
+      <td>{{ e.description }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No expenses yet.</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="2" style="text-align:right"><strong>Total</strong></td>
+      <td style="text-align:right"><strong>{{ '%.2f'|format(total) }}</strong></td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+{% endblock %}

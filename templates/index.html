@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>Dashboard</h2>
+  {% if budget %}
+    <p>Budget for {{ budget.month }}: <strong>{{ '%.2f'|format(budget.total) }}</strong></p>
+    <p>Spent: <strong>{{ '%.2f'|format(spent) }}</strong></p>
+    {% if remaining is not none %}
+      {% if remaining < 0 %}
+        <p class="warning">You have exceeded your budget by {{ '%.2f'|format(-remaining) }}!</p>
+      {% else %}
+        <p>You have {{ '%.2f'|format(remaining) }} left for the month.</p>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <p>No budget set. <a href="{{ url_for('budget') }}">Set a budget</a></p>
+  {% endif %}
+</section>
+{% endblock %}

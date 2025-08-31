@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Personal Expense Tracker</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('add_expense') }}">Add Expense</a>
+      <a href="{{ url_for('view_expenses') }}">View Expenses</a>
+      <a href="{{ url_for('budget') }}">Budget</a>
+      <form method="post" action="{{ url_for('save') }}" style="display:inline">
+        <button type="submit">Save</button>
+      </form>
+      <form method="post" action="{{ url_for('reload') }}" style="display:inline">
+        <button type="submit">Reload</button>
+      </form>
+    </nav>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flash">
+        {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% endwith %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
